@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/bot/:path*",
+      "destination": "http://nodevipbgs.invictyshc.biz.id:3001/:path*"
+    }
+  ]
+}

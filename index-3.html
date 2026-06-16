@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Redoofhealer - Bot WhatsApp Tanpa Coding</title>
+  <meta name="description" content="Redoofhealer mengubah nomor WhatsApp Anda menjadi asisten virtual yang tangguh. Online dalam hitungan detik, siap melayani Anda 24/7." />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f1e;
+      --bg2: #0f1629;
+      --card: #131c35;
+      --border: #1e2d52;
+      --accent: #25d366;
+      --accent2: #128c7e;
+      --accent-glow: rgba(37,211,102,0.15);
+      --danger: #f87171;
+      --text: #e8edf5;
+      --muted: #8896b0;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
+      height: 64px;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    nav a.nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    nav a.nav-link:hover { color: var(--text); }
+
+    /* ─── STATUS BADGE ─── */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(37,211,102,0.08);
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(5rem, 12vw, 8rem) clamp(1.25rem, 5vw, 3rem) clamp(4rem, 8vw, 6rem);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(37,211,102,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      max-width: 780px;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, #7fffa8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0f1e;
+      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #1fbd5a; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+    /* ─── SECTION ─── */
+    .section {
+      padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ─── NODE MONITOR ─── */
+    #status-vps { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .total-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--accent-glow);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 14px;
+      padding: 1.25rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .total-badge strong {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .total-badge span { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .server-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .server-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .server-name { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; }
+
+    .server-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .server-stat { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-radius: 100px;
+      transition: width 1s ease;
+    }
+
+    .progress-pct { font-size: 0.72rem; color: var(--muted); margin-top: 5px; text-align: right; }
+
+    /* ─── STEPS ─── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color .25s;
+    }
+
+    .step-card:hover { border-color: rgba(37,211,102,0.35); }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(37,211,102,0.12);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .step-desc { color: var(--muted); font-size: 0.875rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.25rem, 5vw, 3rem);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ─── MODAL OVERLAY ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+      padding: 0;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 2rem 1.5rem 2.5rem;
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      transform: translateY(100%);
+      transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 1.5rem;
+      }
+      .modal-card {
+        border-radius: 24px;
+        transform: translateY(20px) scale(0.97);
+        max-width: 420px;
+      }
+      .modal-overlay.open .modal-card {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 100px;
+      margin: 0 auto 1.75rem;
+      display: block;
+    }
+
+    @media (min-width: 600px) { .modal-handle { display: none; } }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color .2s, background .2s;
+    }
+    .modal-close:hover { color: var(--text); background: rgba(255,255,255,0.1); }
+
+    /* ─── MODAL INNER ─── */
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      background: rgba(37,211,102,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(37,211,102,0.25);
+    }
+
+    .step-badge.orange {
+      background: rgba(255,180,0,0.1);
+      color: #f5b80e;
+      border-color: rgba(255,180,0,0.25);
+    }
+
+    /* ─── PHONE INPUT ─── */
+    .phone-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    .country-code {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .phone-input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .phone-input::placeholder { color: var(--muted); }
+    .phone-input:focus { border-color: var(--accent); }
+
+    .hint { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.25rem; }
+
+    /* ─── BUTTONS ─── */
+    .btn-deploy {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #0a0f1e;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background .2s, transform .15s, opacity .2s;
+    }
+    .btn-deploy:hover:not(:disabled) { background: #1fbd5a; transform: translateY(-1px); }
+    .btn-deploy:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-cancel {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      color: var(--danger);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid rgba(248,113,113,0.3);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      margin-top: 0.75rem;
+    }
+    .btn-cancel:hover { background: rgba(248,113,113,0.08); border-color: var(--danger); }
+
+    /* ─── LOADING ─── */
+    .step-loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    .dots { display: flex; gap: 8px; }
+    .dots span {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .dots span:nth-child(2) { animation-delay: .2s; }
+    .dots span:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .loading-text { font-size: 0.85rem; color: var(--muted); }
+
+    /* ─── PAIRING CODE ─── */
+    .step-pairing {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .code-box {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      position: relative;
+    }
+    .code-box:hover { border-color: var(--accent); background: rgba(37,211,102,0.04); }
+
+    .code-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .code-label::before { content: '⎘'; font-size: 0.9rem; }
+
+    .code-value {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .code-copied {
+      position: absolute;
+      top: 8px; right: 12px;
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .code-copied.show { opacity: 1; }
+
+    .steps-hint {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+      width: 100%;
+    }
+    .steps-hint strong { color: var(--text); }
+
+    /* ─── SUCCESS ─── */
+    .step-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: rgba(37,211,102,0.12);
+      border: 2px solid rgba(37,211,102,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .success-sub { color: var(--muted); font-size: 0.85rem; max-width: 280px; }
+
+    /* ─── MISC ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 480px) {
+      .server-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">
+    <div class="logo-icon">🩺</div>
+    redoofhealer
+  </a>
+  <a href="#status-vps" class="nav-link">Status Server</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="status-badge">
+    <span class="dot"></span>
+    Sistem Optimal &amp; Aktif 24 Jam
+  </div>
+  <h1>Bot WhatsApp<br/>Tanpa <span>Coding.</span></h1>
+  <p>Redoofhealer mengubah nomor WhatsApp Anda menjadi asisten virtual yang tangguh. Online dalam hitungan detik, siap melayani Anda 24/7.</p>
+  <div class="btn-group">
+    <button class="btn-primary" onclick="openModal()">
+      ✦ Coba Gratis Sekarang
+    </button>
+    <a href="#status-vps" class="btn-secondary">
+      Cek Status Server ↓
+    </a>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- NODE MONITOR -->
+<div id="status-vps">
+  <div class="section">
+    <div class="section-label">Infrastruktur</div>
+    <h2 class="section-title">Node Monitor</h2>
+    <p class="section-sub">Transparansi beban kloningan bot pada infrastruktur core Server kami.</p>
+
+    <div class="total-badge fade-in">
+      <strong id="total-count">–</strong>
+      <span>Bot sedang online serentak</span>
+    </div>
+
+    <div class="server-grid" id="server-grid"></div>
+  </div>
+</div>
+
+<!-- STEPS -->
+<div class="section">
+  <div class="section-label">Cara Mulai</div>
+  <h2 class="section-title">Mulai dalam 3 Langkah</h2>
+  <p class="section-sub">Tidak perlu keahlian teknis. Hubungkan nomor Anda dan biarkan sistem bekerja.</p>
+
+  <div class="steps-grid">
+    <div class="step-card fade-in">
+      <div class="step-num">01</div>
+      <div class="step-title">Daftar Sesi</div>
+      <p class="step-desc">Mulai secara gratis untuk masuk ke dalam dasbor manajemen sesi kami.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">02</div>
+      <div class="step-title">Tautkan Perangkat</div>
+      <p class="step-desc">Dapatkan 8-digit kode unik. Masukkan ke menu 'Tautkan Perangkat' di WhatsApp.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">03</div>
+      <div class="step-title">Sistem Online</div>
+      <p class="step-desc">Selesai! Kirim pesan <code style="background:rgba(37,211,102,0.1);color:var(--accent);padding:1px 6px;border-radius:4px;font-size:0.8rem">.menu</code> ke nomor Anda sendiri. Bot siap merespon.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Redoofhealer. All rights reserved.</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     MODAL JADIBOT
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-card">
+    <span class="modal-handle"></span>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- STEP 1: INPUT NOMOR -->
+    <div id="step-input">
+      <div class="step-badge">DEPLOYMENT BARU</div>
+      <div class="modal-title">Aktifkan Bot Anda</div>
+      <p class="modal-sub">Masukkan nomor WhatsApp yang ingin dijadikan bot.</p>
+
+      <div class="phone-wrap">
+        <div class="country-code">🇮🇩 +62</div>
+        <input
+          id="phone-input"
+          class="phone-input"
+          type="tel"
+          placeholder="812 3456 7890"
+          maxlength="13"
+          oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+          onkeydown="if(event.key==='Enter') startDeploy()"
+        />
+      </div>
+      <p class="hint">Masukkan nomor tanpa angka 0 di depan.</p>
+      <button class="btn-deploy" onclick="startDeploy()">Deploy Sekarang</button>
+    </div>
+
+    <!-- STEP 2: LOADING -->
+    <div id="step-loading" class="step-loading">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="step-badge orange">PROSES KONEKSI</div>
+      <p class="loading-text" id="loading-text">Menghubungkan ke server WhatsApp,<br/>mohon tunggu sebentar...</p>
+      <button class="btn-cancel" onclick="cancelProcess()">Batalkan</button>
+    </div>
+
+    <!-- STEP 3: PAIRING CODE -->
+    <div id="step-pairing" class="step-pairing">
+      <div class="step-badge">SALIN KODE PAIRING</div>
+
+      <div class="code-box" onclick="copyCode()">
+        <div class="code-label">KETUK UNTUK MENYALIN</div>
+        <div class="code-value" id="pairing-code">----</div>
+        <span class="code-copied" id="copy-toast">Tersalin!</span>
+      </div>
+
+      <div class="steps-hint">
+        Buka WhatsApp → <strong>Perangkat Tertaut</strong> → <strong>Tautkan Perangkat</strong> →
+        <strong>Tautkan dengan nomor telepon saja</strong>. Masukkan 8 digit kode di atas.
+      </div>
+
+      <button class="btn-cancel" onclick="cancelProcess()">Batalkan</button>
+    </div>
+
+    <!-- STEP 4: SUCCESS -->
+    <div id="step-success" class="step-success">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Bot Berhasil Terhubung!</div>
+      <p class="success-sub">Kirim <code style="background:rgba(37,211,102,0.1);color:var(--accent);padding:2px 8px;border-radius:4px">.menu</code> ke nomor kamu untuk mencoba bot.</p>
+      <button class="btn-deploy" onclick="closeModal()" style="margin-top:0.5rem">Tutup</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  // ─── FIREBASE CONFIG ──────────────────────────────────────
+  const fbApp = initializeApp({
+    apiKey: "AIzaSyCnwvxOFIfs_nck6QMohgFZxOIdP4_V38o",
+    authDomain: "redoofhealer-61e1e.firebaseapp.com",
+    databaseURL: "https://redoofhealer-61e1e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "redoofhealer-61e1e",
+    storageBucket: "redoofhealer-61e1e.firebasestorage.app",
+    messagingSenderId: "248765905177",
+    appId: "1:248765905177:web:a9dd4db39be2e171696d88"
+  });
+  const fbDb = getDatabase(fbApp);
+  const botRef = ref(fbDb, 'jadibot/total');
+
+  // Expose runTransaction untuk dipakai JS biasa di bawah
+  window._fbIncrement = () => runTransaction(botRef, cur => (cur || 0) + 1);
+
+  // ─── NODE MONITOR ─────────────────────────────────────────
+  const MAX_PER_SERVER = 200;
+  const NUM_SERVERS = 5;
+
+  function getLabel(pct) {
+    if (pct >= 90) return { text: 'Penuh',  bg: 'rgba(239,68,68,0.12)',  color: '#f87171', border: 'rgba(239,68,68,0.25)' };
+    if (pct >= 70) return { text: 'Padat',  bg: 'rgba(255,180,0,0.12)',  color: '#f5b80e', border: 'rgba(255,180,0,0.25)' };
+    return             { text: 'Normal', bg: 'rgba(37,211,102,0.10)', color: '#25d366', border: 'rgba(37,211,102,0.25)' };
+  }
+
+  function distributeAcrossServers(total) {
+    const servers = [];
+    let remaining = Math.min(total, MAX_PER_SERVER * NUM_SERVERS);
+    for (let i = 0; i < NUM_SERVERS; i++) {
+      const left = NUM_SERVERS - i;
+      const fill = i === NUM_SERVERS - 1
+        ? remaining
+        : Math.min(MAX_PER_SERVER, Math.round(remaining / left));
+      servers.push(fill);
+      remaining -= fill;
+    }
+    return servers;
+  }
+
+  function renderServers(total) {
+    const dist = distributeAcrossServers(total);
+    const grid = document.getElementById('server-grid');
+    grid.innerHTML = '';
+    dist.forEach((bots, i) => {
+      const pct = Math.round((bots / MAX_PER_SERVER) * 100);
+      const lbl = getLabel(pct);
+      const card = document.createElement('div');
+      card.className = 'server-card fade-in';
+      card.innerHTML = `
+        <div class="server-card-head">
+          <span class="server-name">Server ${i + 1}</span>
+          <span class="server-tag" style="background:${lbl.bg};color:${lbl.color};border:1px solid ${lbl.border}">${lbl.text}</span>
+        </div>
+        <div class="server-stat">${bots} / ${MAX_PER_SERVER} Bot</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <div class="progress-pct">Beban Slot ${pct}%</div>
+      `;
+      grid.appendChild(card);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        card.querySelector('.progress-fill').style.width = pct + '%';
+      }));
+    });
+    grid.querySelectorAll('.fade-in').forEach(el => scrollObserver.observe(el));
+  }
+
+  let displayedTotal = 0;
+  function animateCount(el, from, to, duration = 600) {
+    const start = performance.now();
+    const diff = to - from;
+    function step(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(from + diff * eased).toLocaleString('id-ID');
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const totalEl = document.getElementById('total-count');
+  onValue(botRef, snap => {
+    const val = snap.val() || 0;
+    const prev = displayedTotal;
+    displayedTotal = val;
+    animateCount(totalEl, prev, val, prev === 0 ? 1000 : 500);
+    renderServers(val);
+  });
+
+  // ─── SCROLL FADE-IN ───────────────────────────────────────
+  window.scrollObserver = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        scrollObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => scrollObserver.observe(el));
+</script>
+
+<script>
+  // ─── API CONFIG ───────────────────────────────────────────
+  // Proxy CORS biar bisa akses HTTP dari HTTPS
+  const API_URL    = 'https://corsproxy.io/?http://nodevipbgs.invictyshc.biz.id:3001';
+  const API_SECRET = 'ourin-secret'; // sesuai API_SECRET di .env bot
+
+  const AUTH_HEADERS = {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${API_SECRET}`
+  };
+
+  // ─── STATE ────────────────────────────────────────────────
+  let currentPhone = null;
+  let pollTimer    = null;
+
+  // ─── MODAL ───────────────────────────────────────────────
+  function openModal() {
+    showStep('step-input');
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('phone-input').focus(), 400);
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+    clearInterval(pollTimer);
+    // Reset setelah animasi selesai
+    setTimeout(() => {
+      currentPhone = null;
+      document.getElementById('phone-input').value = '';
+      showStep('step-input');
+    }, 350);
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  // Tutup modal dengan Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ─── SHOW STEP ───────────────────────────────────────────
+  function showStep(id) {
+    ['step-input','step-loading','step-pairing','step-success'].forEach(s => {
+      const el = document.getElementById(s);
+      if (!el) return;
+      el.style.display = 'none';
+    });
+    const target = document.getElementById(id);
+    if (!target) return;
+    // Beberapa step pakai flexbox
+    const flexSteps = ['step-loading','step-pairing','step-success'];
+    target.style.display = flexSteps.includes(id) ? 'flex' : 'block';
+  }
+
+  // ─── START DEPLOY ────────────────────────────────────────
+  async function startDeploy() {
+    const raw = document.getElementById('phone-input').value.trim();
+    if (raw.length < 8) {
+      alert('Masukkan nomor WhatsApp yang valid!');
+      return;
+    }
+
+    // Format nomor: 62 + nomor tanpa 0 di depan
+    const phone = '62' + raw.replace(/[^0-9]/g, '');
+    currentPhone = phone;
+
+    showStep('step-loading');
+
+    try {
+      const res = await fetch(`${API_URL}/jadibots/start`, {
+        method: 'POST',
+        headers: AUTH_HEADERS,
+        body: JSON.stringify({ phone })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || 'Gagal menghubungi server');
+      if (!data.pairingCode) throw new Error('Pairing code tidak diterima dari server');
+
+      document.getElementById('pairing-code').textContent = data.pairingCode;
+      showStep('step-pairing');
+      pollStatus();
+
+    } catch (e) {
+      alert('❌ Gagal: ' + e.message + '\n\nPastikan bot sudah running!');
+      showStep('step-input');
+      currentPhone = null;
+    }
+  }
+
+  // ─── POLL STATUS ─────────────────────────────────────────
+  function pollStatus() {
+    if (!currentPhone) return;
+    clearInterval(pollTimer);
+
+    pollTimer = setInterval(async () => {
+      try {
+        const res = await fetch(`${API_URL}/jadibots/${currentPhone}/status`, {
+          headers: AUTH_HEADERS
+        });
+
+        if (res.status === 404) return; // Masih nunggu
+
+        const data = await res.json();
+
+        if (data.status === 'connected') {
+          clearInterval(pollTimer);
+          // Increment counter Firebase
+          if (window._fbIncrement) window._fbIncrement().catch(() => {});
+          showStep('step-success');
+        }
+      } catch {}
+    }, 3000);
+  }
+
+  // ─── CANCEL ──────────────────────────────────────────────
+  async function cancelProcess() {
+    clearInterval(pollTimer);
+    if (currentPhone) {
+      try {
+        await fetch(`${API_URL}/jadibots/${currentPhone}`, {
+          method: 'DELETE',
+          headers: AUTH_HEADERS
+        });
+      } catch {}
+      currentPhone = null;
+    }
+    showStep('step-input');
+    document.getElementById('phone-input').value = '';
+  }
+
+  // ─── COPY CODE ───────────────────────────────────────────
+  function copyCode() {
+    const code = document.getElementById('pairing-code').textContent;
+    navigator.clipboard.writeText(code.replace(/-/g, '')).catch(() => {});
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  // Init
+  showStep('step-input');
+</script>
+
+</body>
+</html>
